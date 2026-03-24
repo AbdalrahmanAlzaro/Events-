@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q03 — Interactive List</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .input-row {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .list-input {
+      flex: 1;
+      max-width: 350px;
+      background: #16213e;
+      border: 2px solid #2a2a4a;
+      color: #e0e0e0;
+      padding: 0.7rem 1rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      outline: none;
+    }
+    .list-input:focus {
+      border-color: #ff6b35;
+    }
+    .list-input::placeholder {
+      color: #8892b0;
+    }
+    .add-btn {
+      background: #ff6b35;
+      color: #ffffff;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .add-btn:hover {
+      background: #e55a2b;
+    }
+    .task-list {
+      list-style: none;
+      padding: 0;
+    }
+    .task-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #16213e;
+      border: 1px solid #2a2a4a;
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      margin-bottom: 0.5rem;
+      color: #e0e0e0;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+    .task-list li:hover {
+      border-color: #ff6b3560;
+    }
+    .delete-btn {
+      background: none;
+      border: 1px solid #ff5555;
+      color: #ff5555;
+      padding: 0.3rem 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .delete-btn:hover {
+      background: #ff5555;
+      color: #ffffff;
+    }
+    .empty-msg {
+      color: #8892b0;
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <a href="../index.html" class="back-link">← Back to All Questions</a>
+
+    <div class="question-header">
+      <span class="num">Q03</span>
+      <h1>Interactive List</h1>
+      <span class="tag">event delegation · remove</span>
+    </div>
+
+    <div class="section-label"><span class="icon">🖼️</span> Try It</div>
+    <div class="demo-area" id="demo">
+      <div class="input-row">
+        <input type="text" class="list-input" id="item-input" placeholder="Type an item...">
+        <button class="add-btn" id="add-btn">Add</button>
+      </div>
+      <ul class="task-list" id="task-list">
+        <li class="empty-msg">No items yet — add something!</li>
+      </ul>
+    </div>
+
+    <div class="section-label"><span class="icon">📄</span> Source Code</div>
+    <pre><code>const itemInput = document.getElementById("item-input");
+const addBtn = document.getElementById("add-btn");
+const taskList = document.getElementById("task-list");
+
+let isEmpty = true;
+
+
+addBtn.addEventListener("click", function() {
+  const text = itemInput.value;
+
+  if (text.length === 0) {
+    return;
+  }
+
+  if (isEmpty === true) {
+    taskList.textContent = "";
+    isEmpty = false;
+  }
+
+  const li = document.createElement("li");
+
+  const span = document.createElement("span");
+  span.textContent = text;
+  li.appendChild(span);
+
+  const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "Delete";
+  deleteBtn.className = "delete-btn";
+  li.appendChild(deleteBtn);
+
+  taskList.appendChild(li);
+
+  itemInput.value = "";
+  itemInput.focus();
+});
+
+
+taskList.addEventListener("click", function(event) {
+
+  if (event.target.className === "delete-btn") {
+
+    const li = event.target.parentElement;
+    taskList.removeChild(li);
+
+    if (taskList.children.length === 0) {
+      const msg = document.createElement("li");
+      msg.className = "empty-msg";
+      msg.textContent = "No items yet — add something!";
+      taskList.appendChild(msg);
+      isEmpty = true;
+    }
+  }
+
+});</code></pre>
+
+  </div>
+
+  <script>
+    const itemInput = document.getElementById("item-input");
+    const addBtn = document.getElementById("add-btn");
+    const taskList = document.getElementById("task-list");
+
+    let isEmpty = true;
+
+
+    addBtn.addEventListener("click", function() {
+      const text = itemInput.value;
+
+      if (text.length === 0) {
+        return;
+      }
+
+      if (isEmpty === true) {
+        taskList.textContent = "";
+        isEmpty = false;
+      }
+
+      const li = document.createElement("li");
+
+      const span = document.createElement("span");
+      span.textContent = text;
+      li.appendChild(span);
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "Delete";
+      deleteBtn.className = "delete-btn";
+      li.appendChild(deleteBtn);
+
+      taskList.appendChild(li);
+
+      itemInput.value = "";
+      itemInput.focus();
+    });
+
+
+    taskList.addEventListener("click", function(event) {
+
+      if (event.target.className === "delete-btn") {
+
+        const li = event.target.parentElement;
+        taskList.removeChild(li);
+
+        if (taskList.children.length === 0) {
+          const msg = document.createElement("li");
+          msg.className = "empty-msg";
+          msg.textContent = "No items yet — add something!";
+          taskList.appendChild(msg);
+          isEmpty = true;
+        }
+      }
+
+    });
+
+
+    itemInput.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        addBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>

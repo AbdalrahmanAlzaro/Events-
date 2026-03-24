@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q04 — Color Changer Cards</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+    .color-card {
+      background: #16213e;
+      border: 2px solid #2a2a4a;
+      border-radius: 10px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #e0e0e0;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .color-card:hover {
+      border-color: #8892b0;
+      transform: translateY(-2px);
+    }
+    .color-card.active-card {
+      border-color: #ffffff;
+      transform: translateY(-4px);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <a href="../index.html" class="back-link">← Back to All Questions</a>
+
+    <div class="question-header">
+      <span class="num">Q04</span>
+      <h1>Color Changer Cards</h1>
+      <span class="tag">click · active class</span>
+    </div>
+
+    <div class="section-label"><span class="icon">🖼️</span> Try It — Click any card</div>
+    <div class="demo-area" id="demo">
+      <div class="cards-grid" id="cards-grid"></div>
+    </div>
+
+    <div class="section-label"><span class="icon">📄</span> Source Code</div>
+    <pre><code>const cardsGrid = document.getElementById("cards-grid");
+
+const colors = [
+  { name: "Coral", bg: "#ff6b35" },
+  { name: "Teal", bg: "#64ffda" },
+  { name: "Purple", bg: "#bd93f9" },
+  { name: "Gold", bg: "#ffd700" },
+  { name: "Rose", bg: "#ff79c6" },
+  { name: "Sky", bg: "#8be9fd" }
+];
+
+
+for (let i = 0; i &lt; colors.length; i++) {
+  const card = document.createElement("div");
+  card.className = "color-card";
+  card.textContent = colors[i].name;
+  card.setAttribute("data-color", colors[i].bg);
+  cardsGrid.appendChild(card);
+}
+
+
+cardsGrid.addEventListener("click", function(event) {
+
+  const clickedCard = event.target;
+
+  if (clickedCard.className.indexOf("color-card") === -1) {
+    return;
+  }
+
+  const allCards = cardsGrid.children;
+  for (let i = 0; i &lt; allCards.length; i++) {
+    allCards[i].classList.remove("active-card");
+    allCards[i].style.background = "#16213e";
+  }
+
+  const color = clickedCard.getAttribute("data-color");
+  clickedCard.classList.add("active-card");
+  clickedCard.style.background = color;
+
+});</code></pre>
+
+  </div>
+
+  <script>
+    const cardsGrid = document.getElementById("cards-grid");
+
+    const colors = [
+      { name: "Coral", bg: "#ff6b35" },
+      { name: "Teal", bg: "#64ffda" },
+      { name: "Purple", bg: "#bd93f9" },
+      { name: "Gold", bg: "#ffd700" },
+      { name: "Rose", bg: "#ff79c6" },
+      { name: "Sky", bg: "#8be9fd" }
+    ];
+
+
+    for (let i = 0; i < colors.length; i++) {
+      const card = document.createElement("div");
+      card.className = "color-card";
+      card.textContent = colors[i].name;
+      card.setAttribute("data-color", colors[i].bg);
+      cardsGrid.appendChild(card);
+    }
+
+
+    cardsGrid.addEventListener("click", function(event) {
+
+      const clickedCard = event.target;
+
+      if (clickedCard.className.indexOf("color-card") === -1) {
+        return;
+      }
+
+      const allCards = cardsGrid.children;
+      for (let i = 0; i < allCards.length; i++) {
+        allCards[i].classList.remove("active-card");
+        allCards[i].style.background = "#16213e";
+      }
+
+      const color = clickedCard.getAttribute("data-color");
+      clickedCard.classList.add("active-card");
+      clickedCard.style.background = color;
+
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q02 — Live Input Preview</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .live-input {
+      width: 100%;
+      max-width: 450px;
+      background: #16213e;
+      border: 2px solid #2a2a4a;
+      color: #e0e0e0;
+      padding: 0.75rem 1rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+    .live-input:focus {
+      border-color: #ff6b35;
+    }
+    .live-input::placeholder {
+      color: #8892b0;
+    }
+    .preview-text {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #16213e;
+      border: 1px solid #2a2a4a;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      color: #64ffda;
+      font-family: 'JetBrains Mono', monospace;
+      min-height: 50px;
+      word-break: break-all;
+    }
+    .preview-label {
+      color: #8892b0;
+      font-size: 0.85rem;
+      margin-top: 0.8rem;
+      margin-bottom: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <a href="../index.html" class="back-link">← Back to All Questions</a>
+
+    <div class="question-header">
+      <span class="num">Q02</span>
+      <h1>Live Input Preview</h1>
+      <span class="tag">input event · target.value</span>
+    </div>
+
+    <div class="section-label"><span class="icon">🖼️</span> Try It</div>
+    <div class="demo-area" id="demo">
+      <input type="text" class="live-input" id="text-input" placeholder="Start typing here...">
+      <div class="preview-label">Live preview:</div>
+      <div class="preview-text" id="preview">...</div>
+    </div>
+
+    <div class="section-label"><span class="icon">📄</span> Source Code</div>
+    <pre><code>const input = document.getElementById("text-input");
+const preview = document.getElementById("preview");
+
+input.addEventListener("input", function(event) {
+
+  const typedText = event.target.value;
+
+  if (typedText.length === 0) {
+    preview.textContent = "...";
+  } else {
+    preview.textContent = typedText;
+  }
+
+});</code></pre>
+
+  </div>
+
+  <script>
+    const input = document.getElementById("text-input");
+    const preview = document.getElementById("preview");
+
+    input.addEventListener("input", function(event) {
+
+      const typedText = event.target.value;
+
+      if (typedText.length === 0) {
+        preview.textContent = "...";
+      } else {
+        preview.textContent = typedText;
+      }
+
+    });
+  </script>
+</body>
+</html>

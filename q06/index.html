@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q06 — Counter with Styling</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .counter-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      justify-content: center;
+      padding: 1.5rem 0;
+    }
+    .counter-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid #2a2a4a;
+      background: #16213e;
+      color: #e0e0e0;
+      font-size: 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .counter-btn:hover {
+      border-color: #ff6b35;
+      background: #ff6b3520;
+      color: #ff6b35;
+    }
+    .counter-btn:active {
+      transform: scale(0.9);
+    }
+    .counter-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 3.5rem;
+      font-weight: 700;
+      min-width: 100px;
+      text-align: center;
+      transition: color 0.3s ease;
+      color: #e0e0e0;
+    }
+    .counter-label {
+      text-align: center;
+      color: #8892b0;
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <a href="../index.html" class="back-link">← Back to All Questions</a>
+
+    <div class="question-header">
+      <span class="num">Q06</span>
+      <h1>Counter with Styling</h1>
+      <span class="tag">click · dynamic style</span>
+    </div>
+
+    <div class="section-label"><span class="icon">🖼️</span> Try It</div>
+    <div class="demo-area" id="demo">
+      <div class="counter-wrapper">
+        <button class="counter-btn" id="minus-btn">−</button>
+        <div class="counter-number" id="counter-number">0</div>
+        <button class="counter-btn" id="plus-btn">+</button>
+      </div>
+      <div class="counter-label" id="counter-label">= 0 → neutral</div>
+    </div>
+
+    <div class="section-label"><span class="icon">📄</span> Source Code</div>
+    <pre><code>const minusBtn = document.getElementById("minus-btn");
+const plusBtn = document.getElementById("plus-btn");
+const counterNumber = document.getElementById("counter-number");
+const counterLabel = document.getElementById("counter-label");
+
+let count = 0;
+
+
+function updateDisplay() {
+  counterNumber.textContent = count;
+
+  if (count &gt; 0) {
+    counterNumber.style.color = "#64ffda";
+    counterLabel.textContent = "= " + count + " → positive (green)";
+  } else if (count &lt; 0) {
+    counterNumber.style.color = "#ff5555";
+    counterLabel.textContent = "= " + count + " → negative (red)";
+  } else {
+    counterNumber.style.color = "#e0e0e0";
+    counterLabel.textContent = "= 0 → neutral";
+  }
+}
+
+
+plusBtn.addEventListener("click", function() {
+  count = count + 1;
+  updateDisplay();
+});
+
+
+minusBtn.addEventListener("click", function() {
+  count = count - 1;
+  updateDisplay();
+});</code></pre>
+
+  </div>
+
+  <script>
+    const minusBtn = document.getElementById("minus-btn");
+    const plusBtn = document.getElementById("plus-btn");
+    const counterNumber = document.getElementById("counter-number");
+    const counterLabel = document.getElementById("counter-label");
+
+    let count = 0;
+
+
+    function updateDisplay() {
+      counterNumber.textContent = count;
+
+      if (count > 0) {
+        counterNumber.style.color = "#64ffda";
+        counterLabel.textContent = "= " + count + " → positive (green)";
+      } else if (count < 0) {
+        counterNumber.style.color = "#ff5555";
+        counterLabel.textContent = "= " + count + " → negative (red)";
+      } else {
+        counterNumber.style.color = "#e0e0e0";
+        counterLabel.textContent = "= 0 → neutral";
+      }
+    }
+
+
+    plusBtn.addEventListener("click", function() {
+      count = count + 1;
+      updateDisplay();
+    });
+
+
+    minusBtn.addEventListener("click", function() {
+      count = count - 1;
+      updateDisplay();
+    });
+  </script>
+</body>
+</html>

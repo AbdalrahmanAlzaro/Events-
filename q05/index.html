@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q05 — Toggle Visibility</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .toggle-btn {
+      background: #ff6b35;
+      color: #ffffff;
+      border: none;
+      padding: 0.7rem 1.6rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-bottom: 1rem;
+      margin-right: 0.6rem;
+    }
+    .toggle-btn:hover {
+      background: #e55a2b;
+    }
+    .toggle-btn.method-b {
+      background: #bd93f9;
+    }
+    .toggle-btn.method-b:hover {
+      background: #a87ce6;
+    }
+    .content-section {
+      background: #16213e;
+      border: 1px solid #2a2a4a;
+      border-radius: 10px;
+      padding: 1.2rem;
+      margin-top: 0.5rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    .content-section h3 {
+      color: #ffffff;
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+    .content-section p {
+      color: #8892b0;
+      font-size: 0.9rem;
+    }
+    .hidden-class {
+      display: none;
+    }
+    .demo-label {
+      color: #ff6b35;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin: 1rem 0 0.4rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <a href="../index.html" class="back-link">← Back to All Questions</a>
+
+    <div class="question-header">
+      <span class="num">Q05</span>
+      <h1>Toggle Visibility</h1>
+      <span class="tag">classList.toggle · display</span>
+    </div>
+
+    <div class="section-label"><span class="icon">🖼️</span> Try It</div>
+    <div class="demo-area" id="demo">
+      <div class="demo-label">Method 1: classList.toggle</div>
+      <button class="toggle-btn" id="toggle-btn-a">Toggle Section A</button>
+      <div class="content-section" id="section-a">
+        <h3>Section A</h3>
+        <p>This section is toggled using classList.toggle("hidden-class"). The CSS class sets display: none.</p>
+      </div>
+
+      <div class="demo-label">Method 2: style.display</div>
+      <button class="toggle-btn method-b" id="toggle-btn-b">Toggle Section B</button>
+      <div class="content-section" id="section-b">
+        <h3>Section B</h3>
+        <p>This section is toggled using style.display directly. It switches between "none" and "block".</p>
+      </div>
+    </div>
+
+    <div class="section-label"><span class="icon">📄</span> Source Code</div>
+    <pre><code>const toggleBtnA = document.getElementById("toggle-btn-a");
+const sectionA = document.getElementById("section-a");
+
+toggleBtnA.addEventListener("click", function() {
+  sectionA.classList.toggle("hidden-class");
+});
+
+
+const toggleBtnB = document.getElementById("toggle-btn-b");
+const sectionB = document.getElementById("section-b");
+
+let isVisible = true;
+
+toggleBtnB.addEventListener("click", function() {
+
+  if (isVisible === true) {
+    sectionB.style.display = "none";
+    isVisible = false;
+  } else {
+    sectionB.style.display = "block";
+    isVisible = true;
+  }
+
+});</code></pre>
+
+  </div>
+
+  <script>
+    const toggleBtnA = document.getElementById("toggle-btn-a");
+    const sectionA = document.getElementById("section-a");
+
+    toggleBtnA.addEventListener("click", function() {
+      sectionA.classList.toggle("hidden-class");
+    });
+
+
+    const toggleBtnB = document.getElementById("toggle-btn-b");
+    const sectionB = document.getElementById("section-b");
+
+    let isVisible = true;
+
+    toggleBtnB.addEventListener("click", function() {
+
+      if (isVisible === true) {
+        sectionB.style.display = "none";
+        isVisible = false;
+      } else {
+        sectionB.style.display = "block";
+        isVisible = true;
+      }
+
+    });
+  </script>
+</body>
+</html>
